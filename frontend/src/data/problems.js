@@ -1,442 +1,488 @@
 export const PROBLEMS = {
-  "two-sum": {
-    id: "two-sum",
-    title: "Two Sum",
+  "second-largest-element": {
+    id: "second-largest-element",
+    title: "Find the Second Largest Element",
     difficulty: "Easy",
-    category: "Array • Hash Table",
+    category: "Array",
     description: {
-      text: "Given an array of integers nums and an integer target, return indices of the two numbers in the array such that they add up to target.",
+      text: "Given an array of integers nums, return the second largest distinct element in the array. If the second largest element does not exist, return -1.",
       notes: [
-        "You may assume that each input would have exactly one solution, and you may not use the same element twice.",
-        "You can return the answer in any order.",
+        "All elements in the array may be identical, in which case there is no second largest distinct element.",
+        "Try to solve it in a single pass with O(n) time complexity and O(1) extra space.",
       ],
     },
     examples: [
       {
-        input: "nums = [2,7,11,15], target = 9",
-        output: "[0,1]",
-        explanation: "Because nums[0] + nums[1] == 9, we return [0, 1].",
+        input: "nums = [12, 35, 1, 10, 34, 1]",
+        output: "34",
+        explanation: "The largest element is 35 and the second largest distinct element is 34.",
       },
       {
-        input: "nums = [3,2,4], target = 6",
-        output: "[1,2]",
+        input: "nums = [10, 5, 10]",
+        output: "5",
+        explanation: "The largest element is 10 and the second largest distinct element is 5.",
       },
       {
-        input: "nums = [3,3], target = 6",
-        output: "[0,1]",
+        input: "nums = [10, 10, 10]",
+        output: "-1",
+        explanation: "There is no second largest distinct element, so we return -1.",
       },
     ],
     constraints: [
-      "2 ≤ nums.length ≤ 10⁴",
+      "2 ≤ nums.length ≤ 10⁵",
+      "-10⁹ ≤ nums[i] ≤ 10⁹",
+    ],
+    starterCode: {
+      javascript: `function secondLargest(nums) {
+  // Write your solution here
+  
+}
+
+// Test cases
+console.log(secondLargest([12, 35, 1, 10, 34, 1])); // Expected: 34
+console.log(secondLargest([10, 5, 10])); // Expected: 5
+console.log(secondLargest([10, 10, 10])); // Expected: -1`,
+      python: `def secondLargest(nums):
+    # Write your solution here
+    pass
+
+# Test cases
+print(secondLargest([12, 35, 1, 10, 34, 1]))  # Expected: 34
+print(secondLargest([10, 5, 10]))  # Expected: 5
+print(secondLargest([10, 10, 10]))  # Expected: -1`,
+      java: `class Solution {
+    public static int secondLargest(int[] nums) {
+        // Write your solution here
+        
+        return -1;
+    }
+    
+    public static void main(String[] args) {
+        System.out.println(secondLargest(new int[]{12, 35, 1, 10, 34, 1})); // Expected: 34
+        System.out.println(secondLargest(new int[]{10, 5, 10})); // Expected: 5
+        System.out.println(secondLargest(new int[]{10, 10, 10})); // Expected: -1
+    }
+}`,
+      cpp: `#include <bits/stdc++.h>
+using namespace std;
+
+int secondLargest(vector<int>& nums) {
+    // Write your solution here
+    
+    return -1;
+}
+
+int main() {
+    vector<int> nums1 = {12, 35, 1, 10, 34, 1};
+    cout << secondLargest(nums1) << endl; // Expected: 34
+
+    vector<int> nums2 = {10, 5, 10};
+    cout << secondLargest(nums2) << endl; // Expected: 5
+
+    vector<int> nums3 = {10, 10, 10};
+    cout << secondLargest(nums3) << endl; // Expected: -1
+}
+`,
+    },
+    expectedOutput: {
+      javascript: "34\n5\n-1",
+      python: "34\n5\n-1",
+      java: "34\n5\n-1",
+      cpp: "34\n5\n-1",
+    },
+  },
+
+  "reverse-array": {
+    id: "reverse-array",
+    title: "Reverse an Array",
+    difficulty: "Easy",
+    category: "Array • Two Pointers",
+    description: {
+      text: "Given an array of integers nums, reverse the elements of the array in-place.",
+      notes: [
+        "You must do this by modifying the input array in-place with O(1) extra memory.",
+      ],
+    },
+    examples: [
+      {
+        input: "nums = [1, 2, 3, 4, 5]",
+        output: "[5, 4, 3, 2, 1]",
+        explanation: "Reversing [1, 2, 3, 4, 5] results in [5, 4, 3, 2, 1].",
+      },
+      {
+        input: "nums = [10, 20, 30, 40]",
+        output: "[40, 30, 20, 10]",
+      },
+      {
+        input: "nums = [7]",
+        output: "[7]",
+      },
+    ],
+    constraints: [
+      "1 ≤ nums.length ≤ 10⁵",
+      "-10⁹ ≤ nums[i] ≤ 10⁹",
+    ],
+    starterCode: {
+      javascript: `function reverseArray(nums) {
+  // Write your solution here
+  
+}
+
+// Test cases
+let test1 = [1, 2, 3, 4, 5];
+reverseArray(test1);
+console.log(test1); // Expected: [5, 4, 3, 2, 1]
+
+let test2 = [10, 20, 30, 40];
+reverseArray(test2);
+console.log(test2); // Expected: [40, 30, 20, 10]
+
+let test3 = [7];
+reverseArray(test3);
+console.log(test3); // Expected: [7]`,
+      python: `def reverseArray(nums):
+    # Write your solution here
+    pass
+
+# Test cases
+test1 = [1, 2, 3, 4, 5]
+reverseArray(test1)
+print(test1)  # Expected: [5, 4, 3, 2, 1]
+
+test2 = [10, 20, 30, 40]
+reverseArray(test2)
+print(test2)  # Expected: [40, 30, 20, 10]
+
+test3 = [7]
+reverseArray(test3)
+print(test3)  # Expected: [7]`,
+      java: `import java.util.*;
+
+class Solution {
+    public static void reverseArray(int[] nums) {
+        // Write your solution here
+        
+    }
+    
+    public static void main(String[] args) {
+        int[] test1 = {1, 2, 3, 4, 5};
+        reverseArray(test1);
+        System.out.println(Arrays.toString(test1)); // Expected: [5, 4, 3, 2, 1]
+
+        int[] test2 = {10, 20, 30, 40};
+        reverseArray(test2);
+        System.out.println(Arrays.toString(test2)); // Expected: [40, 30, 20, 10]
+
+        int[] test3 = {7};
+        reverseArray(test3);
+        System.out.println(Arrays.toString(test3)); // Expected: [7]
+    }
+}`,
+      cpp: `#include <bits/stdc++.h>
+using namespace std;
+
+void reverseArray(vector<int>& nums) {
+    // Write your solution here
+}
+
+int main() {
+    vector<int> test1 = {1, 2, 3, 4, 5};
+    reverseArray(test1);
+    for (int x : test1) cout << x << " ";
+    cout << endl; // Expected: 5 4 3 2 1
+
+    vector<int> test2 = {10, 20, 30, 40};
+    reverseArray(test2);
+    for (int x : test2) cout << x << " ";
+    cout << endl; // Expected: 40 30 20 10
+
+    vector<int> test3 = {7};
+    reverseArray(test3);
+    for (int x : test3) cout << x << " ";
+    cout << endl; // Expected: 7
+}
+`,
+    },
+    expectedOutput: {
+      javascript: "[5,4,3,2,1]\n[40,30,20,10]\n[7]",
+      python: "[5, 4, 3, 2, 1]\n[40, 30, 20, 10]\n[7]",
+      java: "[5, 4, 3, 2, 1]\n[40, 30, 20, 10]\n[7]",
+      cpp: "5 4 3 2 1\n40 30 20 10\n7",
+    },
+  },
+
+  "first-occurrence": {
+    id: "first-occurrence",
+    title: "Find the First Occurrence of an Element",
+    difficulty: "Easy",
+    category: "Array • Searching",
+    description: {
+      text: "Given an array of integers nums and an integer target, return the 0-based index of the first occurrence of target in nums. If target is not found in the array, return -1.",
+      notes: [
+        "If the target appears multiple times, return the smallest index where it occurs.",
+      ],
+    },
+    examples: [
+      {
+        input: "nums = [4, 2, 7, 2, 9], target = 2",
+        output: "1",
+        explanation: "The number 2 first appears at index 1.",
+      },
+      {
+        input: "nums = [10, 20, 30, 40], target = 30",
+        output: "2",
+      },
+      {
+        input: "nums = [1, 3, 5, 7], target = 4",
+        output: "-1",
+        explanation: "4 is not present in the array, so we return -1.",
+      },
+    ],
+    constraints: [
+      "1 ≤ nums.length ≤ 10⁵",
       "-10⁹ ≤ nums[i] ≤ 10⁹",
       "-10⁹ ≤ target ≤ 10⁹",
-      "Only one valid answer exists",
     ],
     starterCode: {
-      javascript: `function twoSum(nums, target) {
+      javascript: `function firstOccurrence(nums, target) {
   // Write your solution here
   
 }
 
 // Test cases
-console.log(twoSum([2, 7, 11, 15], 9)); // Expected: [0, 1]
-console.log(twoSum([3, 2, 4], 6)); // Expected: [1, 2]
-console.log(twoSum([3, 3], 6)); // Expected: [0, 1]`,
-      python: `def twoSum(nums, target):
+console.log(firstOccurrence([4, 2, 7, 2, 9], 2)); // Expected: 1
+console.log(firstOccurrence([10, 20, 30, 40], 30)); // Expected: 2
+console.log(firstOccurrence([1, 3, 5, 7], 4)); // Expected: -1`,
+      python: `def firstOccurrence(nums, target):
     # Write your solution here
     pass
 
 # Test cases
-print(twoSum([2, 7, 11, 15], 9))  # Expected: [0, 1]
-print(twoSum([3, 2, 4], 6))  # Expected: [1, 2]
-print(twoSum([3, 3], 6))  # Expected: [0, 1]`,
-      java: `import java.util.*;
-
-class Solution {
-    public static int[] twoSum(int[] nums, int target) {
-        // Write your solution here
-        
-        return new int[0];
-    }
-    
-    public static void main(String[] args) {
-        System.out.println(Arrays.toString(twoSum(new int[]{2, 7, 11, 15}, 9))); // Expected: [0, 1]
-        System.out.println(Arrays.toString(twoSum(new int[]{3, 2, 4}, 6))); // Expected: [1, 2]
-        System.out.println(Arrays.toString(twoSum(new int[]{3, 3}, 6))); // Expected: [0, 1]
-    }
-}`,
-      cpp: `#include <bits/stdc++.h>
-using namespace std;
-
-vector<int> twoSum(vector<int>& nums, int target) {
-    // Write your solution here
-    
-    return {};
-}
-
-int main() {
-    vector<int> nums1 = {2,7,11,15};
-    vector<int> res1 = twoSum(nums1, 9);
-    cout << "[" << res1[0] << "," << res1[1] << "]" << endl; // Expected: [0,1]
-
-    vector<int> nums2 = {3,2,4};
-    vector<int> res2 = twoSum(nums2, 6);
-    cout << "[" << res2[0] << "," << res2[1] << "]" << endl; // Expected: [1,2]
-
-    vector<int> nums3 = {3,3};
-    vector<int> res3 = twoSum(nums3, 6);
-    cout << "[" << res3[0] << "," << res3[1] << "]" << endl; // Expected: [0,1]
-}
-`,
-    },
-    expectedOutput: {
-      javascript: "[0,1]\n[1,2]\n[0,1]",
-      python: "[0, 1]\n[1, 2]\n[0, 1]",
-      java: "[0, 1]\n[1, 2]\n[0, 1]",
-      cpp: "[0,1]\n[1,2]\n[0,1]"
-    },
-  },
-
-  "reverse-string": {
-    id: "reverse-string",
-    title: "Reverse String",
-    difficulty: "Easy",
-    category: "String • Two Pointers",
-    description: {
-      text: "Write a function that reverses a string. The input string is given as an array of characters s.",
-      notes: ["You must do this by modifying the input array in-place with O(1) extra memory."],
-    },
-    examples: [
-      {
-        input: 's = ["h","e","l","l","o"]',
-        output: '["o","l","l","e","h"]',
-      },
-      {
-        input: 's = ["H","a","n","n","a","h"]',
-        output: '["h","a","n","n","a","H"]',
-      },
-    ],
-    constraints: ["1 ≤ s.length ≤ 10⁵", "s[i] is a printable ascii character"],
-    starterCode: {
-      javascript: `function reverseString(s) {
-  // Write your solution here
-  
-}
-
-// Test cases
-let test1 = ["h","e","l","l","o"];
-reverseString(test1);
-console.log(test1); // Expected: ["o","l","l","e","h"]
-
-let test2 = ["H","a","n","n","a","h"];
-reverseString(test2);
-console.log(test2); // Expected: ["h","a","n","n","a","H"]`,
-      python: `def reverseString(s):
-    # Write your solution here
-    pass
-
-# Test cases
-test1 = ["h","e","l","l","o"]
-reverseString(test1)
-print(test1)  # Expected: ["o","l","l","e","h"]
-
-test2 = ["H","a","n","n","a","h"]
-reverseString(test2)
-print(test2)  # Expected: ["h","a","n","n","a","H"]`,
-      java: `import java.util.*;
-
-class Solution {
-    public static void reverseString(char[] s) {
-        // Write your solution here
-        
-    }
-    
-    public static void main(String[] args) {
-        char[] test1 = {'h','e','l','l','o'};
-        reverseString(test1);
-        System.out.println(Arrays.toString(test1)); // Expected: [o, l, l, e, h]
-        
-        char[] test2 = {'H','a','n','n','a','h'};
-        reverseString(test2);
-        System.out.println(Arrays.toString(test2)); // Expected: [h, a, n, n, a, H]
-    }
-}`,
-      cpp: `#include <bits/stdc++.h>
-using namespace std;
-
-void reverseString(vector<char>& s) {
-    // Write your solution here
-}
-
-int main() {
-    vector<char> test1 = {'h','e','l','l','o'};
-    reverseString(test1);
-    for(char c : test1) cout << c << " ";
-    cout << endl; // Expected: o l l e h
-
-    vector<char> test2 = {'H','a','n','n','a','h'};
-    reverseString(test2);
-    for(char c : test2) cout << c << " ";
-    cout << endl; // Expected: h a n n a H
-}
-`,
-    },
-    expectedOutput: {
-      javascript: '["o","l","l","e","h"]\n["h","a","n","n","a","H"]',
-      python: "['o', 'l', 'l', 'e', 'h']\n['h', 'a', 'n', 'n', 'a', 'H']",
-      java: "[o, l, l, e, h]\n[h, a, n, n, a, H]",
-      cpp: "o l l e h\nh a n n a H"
-    },
-  },
-
-  "valid-palindrome": {
-    id: "valid-palindrome",
-    title: "Valid Palindrome",
-    difficulty: "Easy",
-    category: "String • Two Pointers",
-    description: {
-      text: "A phrase is a palindrome if, after converting all uppercase letters into lowercase letters and removing all non-alphanumeric characters, it reads the same forward and backward. Alphanumeric characters include letters and numbers.",
-      notes: ["Given a string s, return true if it is a palindrome, or false otherwise."],
-    },
-    examples: [
-      {
-        input: 's = "A man, a plan, a canal: Panama"',
-        output: "true",
-        explanation: '"amanaplanacanalpanama" is a palindrome.',
-      },
-      {
-        input: 's = "race a car"',
-        output: "false",
-        explanation: '"raceacar" is not a palindrome.',
-      },
-      {
-        input: 's = " "',
-        output: "true",
-        explanation:
-          's is an empty string "" after removing non-alphanumeric characters. Since an empty string reads the same forward and backward, it is a palindrome.',
-      },
-    ],
-    constraints: ["1 ≤ s.length ≤ 2 * 10⁵", "s consists only of printable ASCII characters"],
-    starterCode: {
-      javascript: `function isPalindrome(s) {
-  // Write your solution here
-  
-}
-
-// Test cases
-console.log(isPalindrome("A man, a plan, a canal: Panama")); // Expected: true
-console.log(isPalindrome("race a car")); // Expected: false
-console.log(isPalindrome(" ")); // Expected: true`,
-      python: `def isPalindrome(s):
-    # Write your solution here
-    pass
-
-# Test cases
-print(isPalindrome("A man, a plan, a canal: Panama"))  # Expected: True
-print(isPalindrome("race a car"))  # Expected: False
-print(isPalindrome(" "))  # Expected: True`,
+print(firstOccurrence([4, 2, 7, 2, 9], 2))  # Expected: 1
+print(firstOccurrence([10, 20, 30, 40], 30))  # Expected: 2
+print(firstOccurrence([1, 3, 5, 7], 4))  # Expected: -1`,
       java: `class Solution {
-    public static boolean isPalindrome(String s) {
+    public static int firstOccurrence(int[] nums, int target) {
         // Write your solution here
         
-        return false;
+        return -1;
     }
     
     public static void main(String[] args) {
-        System.out.println(isPalindrome("A man, a plan, a canal: Panama")); // Expected: true
-        System.out.println(isPalindrome("race a car")); // Expected: false
-        System.out.println(isPalindrome(" ")); // Expected: true
+        System.out.println(firstOccurrence(new int[]{4, 2, 7, 2, 9}, 2)); // Expected: 1
+        System.out.println(firstOccurrence(new int[]{10, 20, 30, 40}, 30)); // Expected: 2
+        System.out.println(firstOccurrence(new int[]{1, 3, 5, 7}, 4)); // Expected: -1
     }
 }`,
       cpp: `#include <bits/stdc++.h>
 using namespace std;
 
-bool isPalindrome(string s) {
+int firstOccurrence(vector<int>& nums, int target) {
     // Write your solution here
     
-    return false;
+    return -1;
 }
 
 int main() {
-    cout << boolalpha;
-    cout << isPalindrome("A man, a plan, a canal: Panama") << endl; // Expected: true
-    cout << isPalindrome("race a car") << endl; // Expected: false
-    cout << isPalindrome(" ") << endl; // Expected: true
+    vector<int> nums1 = {4, 2, 7, 2, 9};
+    cout << firstOccurrence(nums1, 2) << endl; // Expected: 1
+
+    vector<int> nums2 = {10, 20, 30, 40};
+    cout << firstOccurrence(nums2, 30) << endl; // Expected: 2
+
+    vector<int> nums3 = {1, 3, 5, 7};
+    cout << firstOccurrence(nums3, 4) << endl; // Expected: -1
 }
 `,
     },
     expectedOutput: {
-      javascript: "true\nfalse\ntrue",
-      python: "True\nFalse\nTrue",
-      java: "true\nfalse\ntrue",
-      cpp: "true\nfalse\ntrue"
+      javascript: "1\n2\n-1",
+      python: "1\n2\n-1",
+      java: "1\n2\n-1",
+      cpp: "1\n2\n-1",
     },
   },
 
-  "maximum-subarray": {
-    id: "maximum-subarray",
-    title: "Maximum Subarray",
-    difficulty: "Medium",
-    category: "Array • Dynamic Programming",
+  "missing-number": {
+    id: "missing-number",
+    title: "Find the Missing Number from 1 to N",
+    difficulty: "Easy",
+    category: "Array • Math • Bit Manipulation",
     description: {
-      text: "Given an integer array nums, find the subarray with the largest sum, and return its sum.",
-      notes: [],
+      text: "Given an array nums containing n - 1 distinct integers in the range [1, n], return the only number in the range that is missing from the array.",
+      notes: [
+        "Try to implement a solution using only O(1) extra space and O(n) runtime complexity.",
+      ],
     },
     examples: [
       {
-        input: "nums = [-2,1,-3,4,-1,2,1,-5,4]",
-        output: "6",
-        explanation: "The subarray [4,-1,2,1] has the largest sum 6.",
+        input: "nums = [1, 2, 4, 5]",
+        output: "3",
+        explanation: "n = 5 since there are 4 numbers, so all numbers are in the range [1, 5]. 3 is the missing number.",
+      },
+      {
+        input: "nums = [2, 3, 1, 5]",
+        output: "4",
+        explanation: "n = 5, and 4 is missing from the array.",
+      },
+      {
+        input: "nums = [1]",
+        output: "2",
+        explanation: "n = 2 since there is 1 number, so the range is [1, 2]. 2 is the missing number.",
+      },
+    ],
+    constraints: [
+      "1 ≤ nums.length ≤ 10⁵",
+      "1 ≤ nums[i] ≤ nums.length + 1",
+      "All the numbers of nums are unique",
+    ],
+    starterCode: {
+      javascript: `function missingNumber(nums) {
+  // Write your solution here
+  
+}
+
+// Test cases
+console.log(missingNumber([1, 2, 4, 5])); // Expected: 3
+console.log(missingNumber([2, 3, 1, 5])); // Expected: 4
+console.log(missingNumber([1])); // Expected: 2`,
+      python: `def missingNumber(nums):
+    # Write your solution here
+    pass
+
+# Test cases
+print(missingNumber([1, 2, 4, 5]))  # Expected: 3
+print(missingNumber([2, 3, 1, 5]))  # Expected: 4
+print(missingNumber([1]))  # Expected: 2`,
+      java: `class Solution {
+    public static int missingNumber(int[] nums) {
+        // Write your solution here
+        
+        return 0;
+    }
+    
+    public static void main(String[] args) {
+        System.out.println(missingNumber(new int[]{1, 2, 4, 5})); // Expected: 3
+        System.out.println(missingNumber(new int[]{2, 3, 1, 5})); // Expected: 4
+        System.out.println(missingNumber(new int[]{1})); // Expected: 2
+    }
+}`,
+      cpp: `#include <bits/stdc++.h>
+using namespace std;
+
+int missingNumber(vector<int>& nums) {
+    // Write your solution here
+    
+    return 0;
+}
+
+int main() {
+    vector<int> nums1 = {1, 2, 4, 5};
+    cout << missingNumber(nums1) << endl; // Expected: 3
+
+    vector<int> nums2 = {2, 3, 1, 5};
+    cout << missingNumber(nums2) << endl; // Expected: 4
+
+    vector<int> nums3 = {1};
+    cout << missingNumber(nums3) << endl; // Expected: 2
+}
+`,
+    },
+    expectedOutput: {
+      javascript: "3\n4\n2",
+      python: "3\n4\n2",
+      java: "3\n4\n2",
+      cpp: "3\n4\n2",
+    },
+  },
+
+  "unique-element": {
+    id: "unique-element",
+    title: "Find the Unique Element",
+    difficulty: "Easy",
+    category: "Array • Bit Manipulation",
+    description: {
+      text: "Given a non-empty array of integers nums, every element appears twice except for one. Find that single unique element.",
+      notes: [
+        "You must implement a solution with a linear runtime complexity O(n) and use only constant extra space O(1).",
+      ],
+    },
+    examples: [
+      {
+        input: "nums = [2, 2, 1]",
+        output: "1",
+      },
+      {
+        input: "nums = [4, 1, 2, 1, 2]",
+        output: "4",
       },
       {
         input: "nums = [1]",
         output: "1",
-        explanation: "The subarray [1] has the largest sum 1.",
-      },
-      {
-        input: "nums = [5,4,-1,7,8]",
-        output: "23",
-        explanation: "The subarray [5,4,-1,7,8] has the largest sum 23.",
       },
     ],
-    constraints: ["1 ≤ nums.length ≤ 10⁵", "-10⁴ ≤ nums[i] ≤ 10⁴"],
+    constraints: [
+      "1 ≤ nums.length ≤ 3 * 10⁴",
+      "-3 * 10⁴ ≤ nums[i] ≤ 3 * 10⁴",
+      "Each element in the array appears twice except for one element which appears only once",
+    ],
     starterCode: {
-      javascript: `function maxSubArray(nums) {
+      javascript: `function findUnique(nums) {
   // Write your solution here
   
 }
 
 // Test cases
-console.log(maxSubArray([-2,1,-3,4,-1,2,1,-5,4])); // Expected: 6
-console.log(maxSubArray([1])); // Expected: 1
-console.log(maxSubArray([5,4,-1,7,8])); // Expected: 23`,
-      python: `def maxSubArray(nums):
+console.log(findUnique([2, 2, 1])); // Expected: 1
+console.log(findUnique([4, 1, 2, 1, 2])); // Expected: 4
+console.log(findUnique([1])); // Expected: 1`,
+      python: `def findUnique(nums):
     # Write your solution here
     pass
 
 # Test cases
-print(maxSubArray([-2,1,-3,4,-1,2,1,-5,4]))  # Expected: 6
-print(maxSubArray([1]))  # Expected: 1
-print(maxSubArray([5,4,-1,7,8]))  # Expected: 23`,
+print(findUnique([2, 2, 1]))  # Expected: 1
+print(findUnique([4, 1, 2, 1, 2]))  # Expected: 4
+print(findUnique([1]))  # Expected: 1`,
       java: `class Solution {
-    public static int maxSubArray(int[] nums) {
+    public static int findUnique(int[] nums) {
         // Write your solution here
         
         return 0;
     }
     
     public static void main(String[] args) {
-        System.out.println(maxSubArray(new int[]{-2,1,-3,4,-1,2,1,-5,4})); // Expected: 6
-        System.out.println(maxSubArray(new int[]{1})); // Expected: 1
-        System.out.println(maxSubArray(new int[]{5,4,-1,7,8})); // Expected: 23
+        System.out.println(findUnique(new int[]{2, 2, 1})); // Expected: 1
+        System.out.println(findUnique(new int[]{4, 1, 2, 1, 2})); // Expected: 4
+        System.out.println(findUnique(new int[]{1})); // Expected: 1
     }
 }`,
       cpp: `#include <bits/stdc++.h>
 using namespace std;
 
-int maxSubArray(vector<int>& nums) {
+int findUnique(vector<int>& nums) {
     // Write your solution here
     
     return 0;
 }
 
 int main() {
-    vector<int> nums1 = {-2,1,-3,4,-1,2,1,-5,4};
-    cout << maxSubArray(nums1) << endl; // Expected: 6
+    vector<int> nums1 = {2, 2, 1};
+    cout << findUnique(nums1) << endl; // Expected: 1
 
-    vector<int> nums2 = {1};
-    cout << maxSubArray(nums2) << endl; // Expected: 1
+    vector<int> nums2 = {4, 1, 2, 1, 2};
+    cout << findUnique(nums2) << endl; // Expected: 4
 
-    vector<int> nums3 = {5,4,-1,7,8};
-    cout << maxSubArray(nums3) << endl; // Expected: 23
+    vector<int> nums3 = {1};
+    cout << findUnique(nums3) << endl; // Expected: 1
 }
 `,
     },
     expectedOutput: {
-      javascript: "6\n1\n23",
-      python: "6\n1\n23",
-      java: "6\n1\n23",
-      cpp: "6\n1\n23"
-    },
-  },
-
-  "container-with-most-water": {
-    id: "container-with-most-water",
-    title: "Container With Most Water",
-    difficulty: "Medium",
-    category: "Array • Two Pointers",
-    description: {
-      text: "You are given an integer array height of length n. There are n vertical lines drawn such that the two endpoints of the ith line are (i, 0) and (i, height[i]).",
-      notes: [
-        "Find two lines that together with the x-axis form a container, such that the container contains the most water.",
-        "Return the maximum amount of water a container can store.",
-        "Notice that you may not slant the container.",
-      ],
-    },
-    examples: [
-      {
-        input: "height = [1,8,6,2,5,4,8,3,7]",
-        output: "49",
-        explanation:
-          "The vertical lines are represented by array [1,8,6,2,5,4,8,3,7]. In this case, the max area of water the container can contain is 49.",
-      },
-      {
-        input: "height = [1,1]",
-        output: "1",
-      },
-    ],
-    constraints: ["n == height.length", "2 ≤ n ≤ 10⁵", "0 ≤ height[i] ≤ 10⁴"],
-    starterCode: {
-      javascript: `function maxArea(height) {
-  // Write your solution here
-  
-}
-
-// Test cases
-console.log(maxArea([1,8,6,2,5,4,8,3,7])); // Expected: 49
-console.log(maxArea([1,1])); // Expected: 1`,
-      python: `def maxArea(height):
-    # Write your solution here
-    pass
-
-# Test cases
-print(maxArea([1,8,6,2,5,4,8,3,7]))  # Expected: 49
-print(maxArea([1,1]))  # Expected: 1`,
-      java: `class Solution {
-    public static int maxArea(int[] height) {
-        // Write your solution here
-        
-        return 0;
-    }
-    
-    public static void main(String[] args) {
-        System.out.println(maxArea(new int[]{1,8,6,2,5,4,8,3,7})); // Expected: 49
-        System.out.println(maxArea(new int[]{1,1})); // Expected: 1
-    }
-}`,
-      cpp: `#include <bits/stdc++.h>
-using namespace std;
-
-int maxArea(vector<int>& height) {
-    // Write your solution here
-    
-    return 0;
-}
-
-int main() {
-    vector<int> height1 = {1,8,6,2,5,4,8,3,7};
-    cout << maxArea(height1) << endl; // Expected: 49
-
-    vector<int> height2 = {1,1};
-    cout << maxArea(height2) << endl; // Expected: 1
-}
-`,
-    },
-    expectedOutput: {
-      javascript: "49\n1",
-      python: "49\n1",
-      java: "49\n1",
-      cpp: "49\n1"
+      javascript: "1\n4\n1",
+      python: "1\n4\n1",
+      java: "1\n4\n1",
+      cpp: "1\n4\n1",
     },
   },
 };
